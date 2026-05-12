@@ -1,0 +1,33 @@
+{
+  "BARBARIAN": {
+    "levels": {
+      "1": { "health": 45, "damagePerSecond": 8, "attackSpeed": 1.0, "movementSpeed": 16, "range": 0.5, "housingSpace": 1, "targetType": "ANY", "damageType": "SINGLE", "canFly": false, "trainingTime": 20, "trainingCostElixir": 25 },
+      "2": { "health": 54, "damagePerSecond": 10, "attackSpeed": 1.0, "movementSpeed": 16, "range": 0.5, "housingSpace": 1, "targetType": "ANY", "damageType": "SINGLE", "canFly": false, "trainingTime": 20, "trainingCostElixir": 50 }
+    }
+  },
+  "ARCHER": {
+    "levels": {
+      "1": { "health": 20, "damagePerSecond": 7, "attackSpeed": 1.0, "movementSpeed": 24, "range": 3.5, "housingSpace": 1, "targetType": "ANY", "damageType": "SINGLE", "canFly": false, "trainingTime": 25, "trainingCostElixir": 50 }
+    }
+  },
+  "GIANT": {
+    "levels": {
+      "1": { "health": 300, "damagePerSecond": 11, "attackSpeed": 2.0, "movementSpeed": 12, "range": 0.5, "housingSpace": 5, "targetType": "DEFENSES", "damageType": "SINGLE", "canFly": false, "trainingTime": 120, "trainingCostElixir": 250 }
+    }
+  },
+  "WALL_BREAKER": {
+    "levels": {
+      "1": { "health": 20, "damagePerSecond": 6, "attackSpeed": 1.0, "movementSpeed": 24, "range": 0.5, "housingSpace": 2, "targetType": "WALLS", "damageType": "SPLASH", "canFly": false, "trainingTime": 120, "trainingCostElixir": 1000 }
+    }
+  },
+  "BALLOON": {
+    "levels": {
+      "1": { "health": 150, "damagePerSecond": 25, "attackSpeed": 3.0, "movementSpeed": 10, "range": 0.5, "housingSpace": 5, "targetType": "DEFENSES", "damageType": "SPLASH", "canFly": true, "trainingTime": 480, "trainingCostElixir": 2000 }
+    }
+  },
+  "WIZARD": {
+    "levels": {
+      "1": { "health": 75, "damagePerSecond": 50, "attackSpeed": 1.5, "movementSpeed": 16, "range": 3.0, "housingSpace": 4, "targetType": "ANY", "damageType": "SPLASH", "canFly": false, "trainingTime": 480, "trainingCostElixir": 1500 }
+    }
+  }
+}

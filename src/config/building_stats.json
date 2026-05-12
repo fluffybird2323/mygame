@@ -1,0 +1,107 @@
+{
+  "TOWN_HALL": {
+    "levels": {
+      "1": { "maxHealth": 1500, "width": 4, "height": 4, "buildCostGold": 0, "buildCostElixir": 0, "buildTimeSeconds": 0 },
+      "2": { "maxHealth": 1600, "width": 4, "height": 4, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 300 },
+      "3": { "maxHealth": 1850, "width": 4, "height": 4, "buildCostGold": 4000, "buildCostElixir": 0, "buildTimeSeconds": 10800 },
+      "4": { "maxHealth": 2100, "width": 4, "height": 4, "buildCostGold": 10000, "buildCostElixir": 0, "buildTimeSeconds": 86400 },
+      "5": { "maxHealth": 2400, "width": 4, "height": 4, "buildCostGold": 40000, "buildCostElixir": 0, "buildTimeSeconds": 172800 }
+    }
+  },
+  "GOLD_MINE": {
+    "levels": {
+      "1": { "maxHealth": 400, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 150, "buildTimeSeconds": 60, "productionRatePerHour": 200, "capacity": 500 },
+      "2": { "maxHealth": 440, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 300, "buildTimeSeconds": 60, "productionRatePerHour": 400, "capacity": 1000 },
+      "3": { "maxHealth": 480, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 700, "buildTimeSeconds": 900, "productionRatePerHour": 600, "capacity": 1500 },
+      "4": { "maxHealth": 520, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 1400, "buildTimeSeconds": 3600, "productionRatePerHour": 800, "capacity": 2500 },
+      "5": { "maxHealth": 560, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 3000, "buildTimeSeconds": 7200, "productionRatePerHour": 1000, "capacity": 3500 }
+    }
+  },
+  "ELIXIR_COLLECTOR": {
+    "levels": {
+      "1": { "maxHealth": 400, "width": 3, "height": 3, "buildCostGold": 150, "buildCostElixir": 0, "buildTimeSeconds": 60, "productionRatePerHour": 200, "capacity": 500 },
+      "2": { "maxHealth": 440, "width": 3, "height": 3, "buildCostGold": 300, "buildCostElixir": 0, "buildTimeSeconds": 60, "productionRatePerHour": 400, "capacity": 1000 },
+      "3": { "maxHealth": 480, "width": 3, "height": 3, "buildCostGold": 700, "buildCostElixir": 0, "buildTimeSeconds": 900, "productionRatePerHour": 600, "capacity": 1500 },
+      "4": { "maxHealth": 520, "width": 3, "height": 3, "buildCostGold": 1400, "buildCostElixir": 0, "buildTimeSeconds": 3600, "productionRatePerHour": 800, "capacity": 2500 },
+      "5": { "maxHealth": 560, "width": 3, "height": 3, "buildCostGold": 3000, "buildCostElixir": 0, "buildTimeSeconds": 7200, "productionRatePerHour": 1000, "capacity": 3500 }
+    }
+  },
+  "GOLD_STORAGE": {
+    "levels": {
+      "1": { "maxHealth": 400, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 300, "buildTimeSeconds": 120, "capacity": 2000 },
+      "2": { "maxHealth": 500, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 600, "buildTimeSeconds": 300, "capacity": 6000 },
+      "3": { "maxHealth": 600, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 1200, "buildTimeSeconds": 1800, "capacity": 15000 },
+      "4": { "maxHealth": 700, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 2500, "buildTimeSeconds": 7200, "capacity": 50000 },
+      "5": { "maxHealth": 800, "width": 3, "height": 3, "buildCostGold": 0, "buildCostElixir": 5000, "buildTimeSeconds": 28800, "capacity": 150000 }
+    }
+  },
+  "ELIXIR_STORAGE": {
+    "levels": {
+      "1": { "maxHealth": 400, "width": 3, "height": 3, "buildCostGold": 300, "buildCostElixir": 0, "buildTimeSeconds": 120, "capacity": 2000 },
+      "2": { "maxHealth": 500, "width": 3, "height": 3, "buildCostGold": 600, "buildCostElixir": 0, "buildTimeSeconds": 300, "capacity": 6000 },
+      "3": { "maxHealth": 600, "width": 3, "height": 3, "buildCostGold": 1200, "buildCostElixir": 0, "buildTimeSeconds": 1800, "capacity": 15000 },
+      "4": { "maxHealth": 700, "width": 3, "height": 3, "buildCostGold": 2500, "buildCostElixir": 0, "buildTimeSeconds": 7200, "capacity": 50000 },
+      "5": { "maxHealth": 800, "width": 3, "height": 3, "buildCostGold": 5000, "buildCostElixir": 0, "buildTimeSeconds": 28800, "capacity": 150000 }
+    }
+  },
+  "BARRACKS": {
+    "levels": {
+      "1": { "maxHealth": 250, "width": 3, "height": 3, "buildCostGold": 200, "buildCostElixir": 0, "buildTimeSeconds": 180 },
+      "2": { "maxHealth": 290, "width": 3, "height": 3, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 600 },
+      "3": { "maxHealth": 330, "width": 3, "height": 3, "buildCostGold": 4000, "buildCostElixir": 0, "buildTimeSeconds": 3600 },
+      "4": { "maxHealth": 370, "width": 3, "height": 3, "buildCostGold": 15000, "buildCostElixir": 0, "buildTimeSeconds": 14400 },
+      "5": { "maxHealth": 410, "width": 3, "height": 3, "buildCostGold": 50000, "buildCostElixir": 0, "buildTimeSeconds": 86400 }
+    }
+  },
+  "ARMY_CAMP": {
+    "levels": {
+      "1": { "maxHealth": 250, "width": 5, "height": 5, "buildCostGold": 0, "buildCostElixir": 250, "buildTimeSeconds": 300, "housingSpace": 20 },
+      "2": { "maxHealth": 280, "width": 5, "height": 5, "buildCostGold": 0, "buildCostElixir": 1000, "buildTimeSeconds": 1800, "housingSpace": 30 },
+      "3": { "maxHealth": 310, "width": 5, "height": 5, "buildCostGold": 0, "buildCostElixir": 4000, "buildTimeSeconds": 7200, "housingSpace": 40 },
+      "4": { "maxHealth": 340, "width": 5, "height": 5, "buildCostGold": 0, "buildCostElixir": 15000, "buildTimeSeconds": 28800, "housingSpace": 50 },
+      "5": { "maxHealth": 370, "width": 5, "height": 5, "buildCostGold": 0, "buildCostElixir": 50000, "buildTimeSeconds": 86400, "housingSpace": 60 }
+    }
+  },
+  "CANNON": {
+    "levels": {
+      "1": { "maxHealth": 420, "width": 3, "height": 3, "buildCostGold": 250, "buildCostElixir": 0, "buildTimeSeconds": 60, "damagePerSecond": 7, "range": 9 },
+      "2": { "maxHealth": 450, "width": 3, "height": 3, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 900, "damagePerSecond": 9, "range": 9 },
+      "3": { "maxHealth": 480, "width": 3, "height": 3, "buildCostGold": 4000, "buildCostElixir": 0, "buildTimeSeconds": 3600, "damagePerSecond": 11, "range": 9 },
+      "4": { "maxHealth": 520, "width": 3, "height": 3, "buildCostGold": 16000, "buildCostElixir": 0, "buildTimeSeconds": 14400, "damagePerSecond": 13, "range": 9 },
+      "5": { "maxHealth": 560, "width": 3, "height": 3, "buildCostGold": 50000, "buildCostElixir": 0, "buildTimeSeconds": 86400, "damagePerSecond": 15, "range": 9 }
+    }
+  },
+  "ARCHER_TOWER": {
+    "levels": {
+      "1": { "maxHealth": 380, "width": 3, "height": 3, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 60, "damagePerSecond": 6, "range": 10 },
+      "2": { "maxHealth": 420, "width": 3, "height": 3, "buildCostGold": 2000, "buildCostElixir": 0, "buildTimeSeconds": 1800, "damagePerSecond": 8, "range": 10 },
+      "3": { "maxHealth": 460, "width": 3, "height": 3, "buildCostGold": 8000, "buildCostElixir": 0, "buildTimeSeconds": 7200, "damagePerSecond": 10, "range": 10 },
+      "4": { "maxHealth": 500, "width": 3, "height": 3, "buildCostGold": 20000, "buildCostElixir": 0, "buildTimeSeconds": 28800, "damagePerSecond": 12, "range": 10 },
+      "5": { "maxHealth": 540, "width": 3, "height": 3, "buildCostGold": 80000, "buildCostElixir": 0, "buildTimeSeconds": 172800, "damagePerSecond": 14, "range": 10 }
+    }
+  },
+  "WALL": {
+    "levels": {
+      "1": { "maxHealth": 300, "width": 1, "height": 1, "buildCostGold": 50, "buildCostElixir": 0, "buildTimeSeconds": 0 },
+      "2": { "maxHealth": 500, "width": 1, "height": 1, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 0 },
+      "3": { "maxHealth": 700, "width": 1, "height": 1, "buildCostGold": 5000, "buildCostElixir": 0, "buildTimeSeconds": 0 },
+      "4": { "maxHealth": 900, "width": 1, "height": 1, "buildCostGold": 10000, "buildCostElixir": 0, "buildTimeSeconds": 0 },
+      "5": { "maxHealth": 1400, "width": 1, "height": 1, "buildCostGold": 50000, "buildCostElixir": 0, "buildTimeSeconds": 0 }
+    }
+  },
+  "BUILDER_HUT": {
+    "levels": {
+      "1": { "maxHealth": 250, "width": 2, "height": 2, "buildCostGold": 0, "buildCostElixir": 0, "buildTimeSeconds": 0 }
+    }
+  },
+  "BOMB": {
+    "levels": {
+      "1": { "maxHealth": 1, "width": 1, "height": 1, "buildCostGold": 2000, "buildCostElixir": 0, "buildTimeSeconds": 0, "triggerRadius": 1.5, "damage": 50, "splashRadius": 2 }
+    }
+  },
+  "SPRING_TRAP": {
+    "levels": {
+      "1": { "maxHealth": 1, "width": 1, "height": 1, "buildCostGold": 1000, "buildCostElixir": 0, "buildTimeSeconds": 0, "triggerRadius": 1.0, "housingSpaceLimit": 15 }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "1": {
+    "maxBuildingCount": {
+      "TOWN_HALL": 1, "GOLD_MINE": 1, "ELIXIR_COLLECTOR": 1,
+      "GOLD_STORAGE": 1, "ELIXIR_STORAGE": 1, "BARRACKS": 1,
+      "ARMY_CAMP": 1, "CANNON": 0, "ARCHER_TOWER": 0,
+      "WALL": 25, "BUILDER_HUT": 2
+    },
+    "maxBuildingLevel": {
+      "TOWN_HALL": 5, "GOLD_MINE": 2, "ELIXIR_COLLECTOR": 2,
+      "GOLD_STORAGE": 2, "ELIXIR_STORAGE": 2, "BARRACKS": 2,
+      "ARMY_CAMP": 1, "CANNON": 2, "ARCHER_TOWER": 1,
+      "WALL": 1, "BUILDER_HUT": 1
+    }
+  },
+  "2": {
+    "maxBuildingCount": {
+      "TOWN_HALL": 1, "GOLD_MINE": 2, "ELIXIR_COLLECTOR": 2,
+      "GOLD_STORAGE": 1, "ELIXIR_STORAGE": 1, "BARRACKS": 1,
+      "ARMY_CAMP": 2, "CANNON": 1, "ARCHER_TOWER": 1,
+      "WALL": 40, "BUILDER_HUT": 2
+    },
+    "maxBuildingLevel": {
+      "TOWN_HALL": 5, "GOLD_MINE": 3, "ELIXIR_COLLECTOR": 3,
+      "GOLD_STORAGE": 3, "ELIXIR_STORAGE": 3, "BARRACKS": 3,
+      "ARMY_CAMP": 2, "CANNON": 3, "ARCHER_TOWER": 2,
+      "WALL": 2, "BUILDER_HUT": 1
+    }
+  },
+  "3": {
+    "maxBuildingCount": {
+      "TOWN_HALL": 1, "GOLD_MINE": 3, "ELIXIR_COLLECTOR": 3,
+      "GOLD_STORAGE": 2, "ELIXIR_STORAGE": 2, "BARRACKS": 2,
+      "ARMY_CAMP": 2, "CANNON": 2, "ARCHER_TOWER": 2,
+      "WALL": 50, "BUILDER_HUT": 2
+    },
+    "maxBuildingLevel": {
+      "TOWN_HALL": 5, "GOLD_MINE": 4, "ELIXIR_COLLECTOR": 4,
+      "GOLD_STORAGE": 4, "ELIXIR_STORAGE": 4, "BARRACKS": 4,
+      "ARMY_CAMP": 3, "CANNON": 4, "ARCHER_TOWER": 3,
+      "WALL": 3, "BUILDER_HUT": 1
+    }
+  },
+  "4": {
+    "maxBuildingCount": {
+      "TOWN_HALL": 1, "GOLD_MINE": 4, "ELIXIR_COLLECTOR": 4,
+      "GOLD_STORAGE": 2, "ELIXIR_STORAGE": 2, "BARRACKS": 2,
+      "ARMY_CAMP": 3, "CANNON": 3, "ARCHER_TOWER": 3,
+      "WALL": 75, "BUILDER_HUT": 2
+    },
+    "maxBuildingLevel": {
+      "TOWN_HALL": 5, "GOLD_MINE": 5, "ELIXIR_COLLECTOR": 5,
+      "GOLD_STORAGE": 5, "ELIXIR_STORAGE": 5, "BARRACKS": 5,
+      "ARMY_CAMP": 4, "CANNON": 5, "ARCHER_TOWER": 4,
+      "WALL": 4, "BUILDER_HUT": 1
+    }
+  },
+  "5": {
+    "maxBuildingCount": {
+      "TOWN_HALL": 1, "GOLD_MINE": 5, "ELIXIR_COLLECTOR": 5,
+      "GOLD_STORAGE": 2, "ELIXIR_STORAGE": 2, "BARRACKS": 3,
+      "ARMY_CAMP": 4, "CANNON": 3, "ARCHER_TOWER": 3,
+      "WALL": 100, "BUILDER_HUT": 2
+    },
+    "maxBuildingLevel": {
+      "TOWN_HALL": 5, "GOLD_MINE": 5, "ELIXIR_COLLECTOR": 5,
+      "GOLD_STORAGE": 5, "ELIXIR_STORAGE": 5, "BARRACKS": 5,
+      "ARMY_CAMP": 5, "CANNON": 5, "ARCHER_TOWER": 5,
+      "WALL": 5, "BUILDER_HUT": 1
+    }
+  }
+}

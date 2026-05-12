@@ -1,0 +1,119 @@
+{
+  "townHallLevel": 3,
+  "buildings": [
+    {
+      "type": "TOWN_HALL",
+      "level": 3,
+      "position": { "x": 42, "z": 42 }
+    },
+    {
+      "type": "CANNON",
+      "level": 2,
+      "position": { "x": 36, "z": 40 }
+    },
+    {
+      "type": "CANNON",
+      "level": 2,
+      "position": { "x": 50, "z": 40 }
+    },
+    {
+      "type": "ARCHER_TOWER",
+      "level": 2,
+      "position": { "x": 36, "z": 47 }
+    },
+    {
+      "type": "ARCHER_TOWER",
+      "level": 2,
+      "position": { "x": 50, "z": 47 }
+    },
+    {
+      "type": "GOLD_MINE",
+      "level": 3,
+      "position": { "x": 30, "z": 32 }
+    },
+    {
+      "type": "ELIXIR_COLLECTOR",
+      "level": 3,
+      "position": { "x": 56, "z": 32 }
+    },
+    {
+      "type": "GOLD_STORAGE",
+      "level": 2,
+      "position": { "x": 40, "z": 50 }
+    },
+    {
+      "type": "ELIXIR_STORAGE",
+      "level": 2,
+      "position": { "x": 45, "z": 50 }
+    },
+    {
+      "type": "ARMY_CAMP",
+      "level": 2,
+      "position": { "x": 30, "z": 55 }
+    },
+    {
+      "type": "BARRACKS",
+      "level": 2,
+      "position": { "x": 57, "z": 55 }
+    },
+    {
+      "type": "BUILDER_HUT",
+      "level": 1,
+      "position": { "x": 28, "z": 28 }
+    }
+  ],
+  "walls": [
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 39, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 40, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 41, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 42, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 43, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 44, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 45, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 38 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 39 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 39 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 40 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 40 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 41 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 41 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 42 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 42 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 43 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 43 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 44 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 44 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 45 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 45 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 46 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 46 } },
+    { "type": "WALL", "level": 2, "position": { "x": 38, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 39, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 40, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 41, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 42, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 43, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 44, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 45, "z": 47 } },
+    { "type": "WALL", "level": 2, "position": { "x": 46, "z": 47 } }
+  ],
+  "traps": [
+    {
+      "type": "BOMB",
+      "level": 1,
+      "position": { "x": 42, "z": 37 },
+      "isArmed": true
+    },
+    {
+      "type": "SPRING_TRAP",
+      "level": 1,
+      "position": { "x": 37, "z": 37 },
+      "isArmed": true
+    }
+  ],
+  "resources": {
+    "gold": 15000,
+    "elixir": 12000
+  }
+}
