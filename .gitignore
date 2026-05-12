@@ -6,3 +6,17 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Claude / editor config
+.claude/
+
+# OS
+Thumbs.db
+
+# Build artifacts
+*.tsbuildinfo
