@@ -1,14 +1,26 @@
 import { create } from 'zustand';
-import { TroopType, TrainingQueueItem, BarracksQueue, TroopStats } from '../types';
+import { TroopType, TrainingQueueItem, BarracksQueue, TroopStats, BuildingType } from '../types';
 import troopStatsData from '../config/troop_stats.json';
 import buildingStatsData from '../config/building_stats.json';
 import { useGameStore } from './useGameStore';
+import { getUnlockedTroops } from '../config/barracks_unlocks';
 
 const troopStats = troopStatsData as Record<string, any>;
 const buildingStatsJson = buildingStatsData as Record<string, any>;
 
 function getTroopStats(type: TroopType, level: number = 1): TroopStats | null {
   return troopStats[type]?.levels?.[level.toString()] ?? null;
+}
+
+function getHighestBarracksLevel(): number {
+  const buildings = useGameStore.getState().buildings;
+  let maxLevel = 1;
+  for (const b of buildings) {
+    if (b.type === BuildingType.BARRACKS as string && b.level > maxLevel) {
+      maxLevel = b.level;
+    }
+  }
+  return maxLevel;
 }
 
 export interface TrainingState {
@@ -24,6 +36,7 @@ export interface TrainingState {
   getArmyCapacity: () => number;
   consumeArmy: (deployed: TroopType[]) => void;
   clearArmy: () => void;
+  getUnlockedTroopTypes: () => TroopType[];
 }
 
 export const useTrainingStore = create<TrainingState>((set, get) => ({
@@ -44,12 +57,14 @@ export const useTrainingStore = create<TrainingState>((set, get) => ({
     const stats = getTroopStats(troopType);
     if (!stats) return false;
 
+    // Check if troop is unlocked at highest barracks level
+    const unlocked = get().getUnlockedTroopTypes();
+    if (!unlocked.includes(troopType)) return false;
+
     const totalUsed = get().getTotalHousingUsed();
     const capacity = get().getArmyCapacity();
     if (totalUsed + stats.housingSpace > capacity) return false;
     if (gameState.elixir < stats.trainingCostElixir) return false;
-
-    // Deduct cost
     useGameStore.getState().spendElixir(stats.trainingCostElixir);
 
     const queues = get().queues;
@@ -151,4 +166,9 @@ export const useTrainingStore = create<TrainingState>((set, get) => ({
   },
 
   clearArmy: () => set({ army: {} }),
+
+  getUnlockedTroopTypes: () => {
+    const level = getHighestBarracksLevel();
+    return getUnlockedTroops(level);
+  },
 }));

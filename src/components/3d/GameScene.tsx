@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrthographicCamera, OrbitControls } from '@react-three/drei';
 import { useGameStore, buildingManager } from '../../store/useGameStore';
@@ -8,6 +8,8 @@ import { Particles3D } from './Particles3D';
 import { Environment3D } from './Environment3D';
 import { BuildingType, Building } from '../../types';
 import * as THREE from 'three';
+import { toast } from '../../store/useToastStore';
+import { FloatingTextLayer, useFloatingText } from '../FloatingText';
 
 interface GameSceneProps {
   placingBuilding: BuildingType | null;
@@ -130,6 +132,7 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
   const [hoverPos, setHoverPos] = useState<{x: number, y: number} | null>(null);
   const [particles, setParticles] = useState<any[]>([]);
   const holdTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const { entries: floatEntries, spawn: spawnFloat } = useFloatingText();
 
   useEffect(() => {
     if (movingBuildingId || placingBuilding) {
@@ -145,6 +148,8 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
         if (b.isUpgrading && b.upgradeEndTime && Date.now() >= b.upgradeEndTime) {
           finishUpgrade(b.id);
           addParticle(b.position.x - GRID_SIZE / 2, b.position.z - GRID_SIZE / 2, 'build');
+          const bName = BUILDING_STATS[b.type]?.name ?? b.type;
+          toast.success(`${bName} upgraded to Level ${b.level + 1}!`, '🔨');
         }
       });
       updatePassiveGeneration();
@@ -175,12 +180,26 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
 
   const handlePointerDown = (e: any) => {
     if (placingBuilding && hoverPos) {
+      const state = useGameStore.getState();
+      const bName = BUILDING_STATS[placingBuilding]?.name ?? placingBuilding;
       const success = placeBuilding(placingBuilding, hoverPos.x, hoverPos.y);
       if (success) {
         addParticle(hoverPos.x - GRID_SIZE / 2, hoverPos.y - GRID_SIZE / 2, 'build');
         setHoverPos(null);
         onCancelPlacement();
         setEditing(false);
+      } else {
+        import('../../config/building_stats.json').then(m => {
+          const raw = m.default as Record<string, any>;
+          const s = raw[placingBuilding]?.levels?.['1'];
+          if (s?.buildCostGold > 0 && state.gold < s.buildCostGold) {
+            toast.error(`Not enough Gold — need ${s.buildCostGold.toLocaleString()}`, '🪙');
+          } else if (s?.buildCostElixir > 0 && state.elixir < s.buildCostElixir) {
+            toast.error(`Not enough Elixir — need ${s.buildCostElixir.toLocaleString()}`, '🧪');
+          } else {
+            toast.warning(`Can't place ${bName} here`, '⛔');
+          }
+        });
       }
     } else if (movingBuildingId && hoverPos) {
       const movingBuilding = buildings.find(b => b.id === movingBuildingId);
@@ -301,6 +320,7 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
           if (b.id === movingBuildingId) return null;
 
           const stats = BUILDING_STATS[b.type];
+          if (!stats) return null; // unknown type (stale save being migrated)
           const cx = b.position.x - GRID_SIZE / 2 + stats.width / 2;
           const cz = b.position.z - GRID_SIZE / 2 + stats.height / 2;
           const isSelected = b.id === selectedBuildingId;
@@ -381,6 +401,11 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
 
                   if (amountToCollect > 0) {
                     addParticle(cx, cz, b.type === BuildingType.GOLD_MINE ? 'gold' : 'elixir');
+                    // Floating text — project 3D pos to rough screen center (canvas fills viewport)
+                    const screenX = window.innerWidth / 2 + (cx) * 12 + Math.random() * 20 - 10;
+                    const screenY = window.innerHeight / 2 + (cz) * 6 - 60;
+                    const isGold = b.type === BuildingType.GOLD_MINE;
+                    spawnFloat(`+${Math.floor(amountToCollect).toLocaleString()}`, screenX, screenY, isGold ? '#fbbf24' : '#d946ef', 'lg');
                   }
 
                   collectResources(b.id);
@@ -483,6 +508,7 @@ export function GameScene({ placingBuilding, onCancelPlacement, onBuildingClick,
 
         <Particles3D particles={particles} />
       </Canvas>
+      <FloatingTextLayer entries={floatEntries} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useGameStore } from '../store/useGameStore';
 import { BUILDING_STATS } from '../constants';
 import buildingStatsData from '../config/building_stats.json';
 import thProgressionData from '../config/TownHallProgression.json';
+import { toast } from '../store/useToastStore';
 
 const rawStats = buildingStatsData as Record<string, any>;
 const thProgression = thProgressionData as Record<string, any>;
@@ -102,6 +103,12 @@ export function BuildingInfoPanel({ building, onClose, onViewTownHallInfo }: Pro
       </div>
 
       <div className="px-4 py-3 flex flex-col gap-3">
+        {/* Description (Tesla Tower etc.) */}
+        {BUILDING_STATS[building.type]?.description && (
+          <p className="text-xs text-cyan-300/80 italic border-l-2 border-cyan-500/40 pl-2 leading-relaxed">
+            {BUILDING_STATS[building.type].description}
+          </p>
+        )}
         {/* HP bar */}
         <div className="flex items-center gap-2 text-sm">
           <span className="text-slate-400 w-6">HP</span>
@@ -201,7 +208,12 @@ export function BuildingInfoPanel({ building, onClose, onViewTownHallInfo }: Pro
         {!building.isUpgrading && !isMaxed && nextStats && (
           <button
             disabled={upgradeBlocked}
-            onClick={() => { if (upgradeBuilding(building.id)) onClose(); }}
+            onClick={() => {
+              const ok = upgradeBuilding(building.id);
+              if (ok) { onClose(); }
+              else if (!hasBuilder && !isWall) { toast.warning('No builder available', '🔨'); }
+              else if (!canAfford) { toast.error(`Not enough ${nextStats.buildCostGold > 0 ? 'Gold' : 'Elixir'}`, '💸'); }
+            }}
             className={`flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm border-b-4 transition-all active:translate-y-0.5 active:border-b-0
               ${upgradeBlocked
                 ? 'bg-slate-700 border-slate-800 text-slate-500 cursor-not-allowed'

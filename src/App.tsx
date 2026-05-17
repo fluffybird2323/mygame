@@ -4,6 +4,7 @@ import { BottomBar } from './components/BottomBar';
 import { GameScene } from './components/3d/GameScene';
 import { Shop } from './components/Shop';
 import { TrainingMenu } from './components/TrainingMenu';
+import { SpellMenu } from './components/SpellMenu';
 import { AttackView } from './components/AttackView';
 import { BuildingInfoPanel } from './components/BuildingInfoPanel';
 import { TownHallCelebration } from './components/TownHallCelebration';
@@ -11,6 +12,8 @@ import { BuildingType } from './types';
 import { useGameStore } from './store/useGameStore';
 import { TownHallInfoPanel } from './components/TownHallInfoPanel';
 import { BuilderStatus } from './components/BuilderStatus';
+import { ToastLayer } from './components/ToastLayer';
+import { toast } from './store/useToastStore';
 import buildingStatsData from './config/building_stats.json';
 import thProgressionData from './config/TownHallProgression.json';
 import { Coins, Move, CheckSquare, XSquare } from 'lucide-react';
@@ -27,6 +30,7 @@ function formatNum(n: number): string {
 export default function App() {
   const [showShop, setShowShop] = useState(false);
   const [showTraining, setShowTraining] = useState(false);
+  const [showSpells, setShowSpells] = useState(false);
   const [showAttack, setShowAttack] = useState(false);
   const [placingBuilding, setPlacingBuilding] = useState<BuildingType | null>(null);
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
@@ -42,9 +46,9 @@ export default function App() {
 
   useEffect(() => { loadFromServer(); }, []);
 
-  // Dismiss offline toast after 5s
   useEffect(() => {
     if (offlineCompletions > 0) {
+      toast.success(`${offlineCompletions} upgrade${offlineCompletions > 1 ? 's' : ''} completed while you were away`, '⚡');
       const t = setTimeout(dismissOfflineToast, 5000);
       return () => clearTimeout(t);
     }
@@ -53,6 +57,7 @@ export default function App() {
   const handleBuildingClick = (id: string, type: BuildingType) => {
     if (isEditing || movingBuildingId) return;
     if (type === BuildingType.BARRACKS) setShowTraining(true);
+    if (type === BuildingType.SPELL_FACTORY) setShowSpells(true);
   };
 
   const selectedBuilding = buildings.find(b => b.id === selectedBuildingId);
@@ -143,6 +148,7 @@ export default function App() {
       )}
 
       {showTraining && <TrainingMenu onClose={() => setShowTraining(false)} />}
+      {showSpells && <SpellMenu onClose={() => setShowSpells(false)} />}
       {showAttack && <AttackView onClose={() => setShowAttack(false)} />}
 
       {/* TH level-up celebration */}
@@ -153,12 +159,7 @@ export default function App() {
         />
       )}
 
-      {/* Offline completions toast */}
-      {offlineCompletions > 0 && (
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-emerald-900/90 border border-emerald-500/50 text-emerald-200 px-5 py-3 rounded-2xl shadow-xl z-50 text-sm font-medium animate-in slide-in-from-top-4 duration-300">
-          ✓ {offlineCompletions} upgrade{offlineCompletions > 1 ? 's' : ''} completed while you were away
-        </div>
-      )}
+      <ToastLayer />
 
       {placingBuilding && (
         <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-[#8B8B8B] text-white px-6 py-3 rounded-full border-4 border-[#5A5A5A] shadow-2xl z-20 flex items-center gap-4 animate-in fade-in zoom-in">

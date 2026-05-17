@@ -45,6 +45,7 @@ interface GameStore extends GameState {
   dismissOfflineToast: () => void;
   setSelectedWallIds: (ids: string[]) => void;
   finishAllUpgrades: () => void;
+  updateCampaignProgress: (levelId: string, stars: number) => void;
   loadFromServer: () => Promise<void>;
   saveToServer: () => void;
 }
@@ -125,6 +126,7 @@ const INITIAL_STATE = {
   offlineCompletions: initialOffline,
   pendingTHCelebration: null as number | null,
   selectedWallIds: [] as string[],
+  campaignProgress: {} as Record<string, number>,
 };
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -212,6 +214,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
   setMovingBuildingId: (movingBuildingId) => set({ movingBuildingId }),
   setSelectedWallIds: (ids) => set({ selectedWallIds: ids }),
+  updateCampaignProgress: (levelId, stars) => {
+    const state = get();
+    const currentStars = state.campaignProgress?.[levelId] || 0;
+    if (stars > currentStars) {
+      set({
+        campaignProgress: {
+          ...state.campaignProgress,
+          [levelId]: stars
+        }
+      });
+      get().saveToServer();
+    }
+  },
 
   upgradeBuilding: (id) => {
     const state = get();
@@ -521,6 +536,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         trainedTroops: s.trainedTroops,
         buildings: s.buildings,
         builders: s.builders,
+        campaignProgress: s.campaignProgress,
       };
       saveBase(s.playerId, state);
     }, 500);
@@ -533,6 +549,21 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ serverLoaded: true });
       return;
     }
+
+    // Validate building counts against TH progression to catch corrupt/stale saves
+    const th = saved.buildings.find((b: Building) => b.type === BuildingType.TOWN_HALL);
+    const thLevel = th ? th.level : 1;
+    const progression = thProgression[thLevel.toString()] || thProgression['1'];
+    const typeCounts: Record<string, number> = {};
+    saved.buildings = saved.buildings.filter((b: Building) => {
+      const limit = progression.maxBuildingCount[b.type] ?? 999;
+      typeCounts[b.type] = (typeCounts[b.type] || 0) + 1;
+      if (typeCounts[b.type] > limit) {
+        console.warn(`[load] Dropping excess ${b.type} #${typeCounts[b.type]} (limit ${limit})`);
+        return false;
+      }
+      return true;
+    });
 
     // Hydrate managers from saved data
     builderManager.setBuilders(saved.builders);
@@ -559,6 +590,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       buildings: buildingManager.getAllBuildings(),
       builders: builderManager.getAllBuilders(),
       offlineCompletions: offlineCount,
+      campaignProgress: saved.campaignProgress || {},
       serverLoaded: true,
     });
   },

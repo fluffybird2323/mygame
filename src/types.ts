@@ -10,8 +10,13 @@ export enum BuildingType {
   ARMY_CAMP = 'ARMY_CAMP',
   CANNON = 'CANNON',
   ARCHER_TOWER = 'ARCHER_TOWER',
+  TESLA_TOWER = 'TESLA_TOWER',
+  MORTAR = 'MORTAR',
+  AIR_DEFENSE = 'AIR_DEFENSE',
+  WIZARD_TOWER = 'WIZARD_TOWER',
   WALL = 'WALL',
   BUILDER_HUT = 'BUILDER_HUT',
+  SPELL_FACTORY = 'SPELL_FACTORY',
   BOMB = 'BOMB',
   SPRING_TRAP = 'SPRING_TRAP',
 }
@@ -70,6 +75,7 @@ export interface GameState {
   selectedWallIds: string[]; // batch wall selection
   trainingQueues?: BarracksQueue[];
   battleState?: BattleState | null;
+  campaignProgress?: Record<string, number>; // maps levelId to stars (0-3)
 }
 
 // Troop types
@@ -113,6 +119,19 @@ export interface BarracksQueue {
   queue: TrainingQueueItem[];
 }
 
+export interface SpellQueueItem {
+  id: string;
+  spellType: SpellType;
+  level: number;
+  startTime: number;
+  endTime: number;
+}
+
+export interface SpellFactoryQueue {
+  factoryId: string;
+  queue: SpellQueueItem[];
+}
+
 // Battle types
 export type TroopState = 'IDLE' | 'MOVING' | 'ATTACKING' | 'DYING' | 'DEAD';
 
@@ -128,6 +147,7 @@ export interface BattleTroop {
   targetBuildingId: string | null;
   lastAttackTime: number;
   canFly: boolean;
+  rageMultiplier?: number; // 1.0 normal, 2.0 raged
 }
 
 export interface BattleBuilding {
@@ -154,6 +174,37 @@ export interface BattleTrap {
   isTriggered: boolean;
 }
 
+export interface PendingShell {
+  targetX: number;
+  targetZ: number;
+  damage: number;
+  splashRadius: number;
+  landTime: number; // Date.now() when it lands
+  hitsAir?: boolean; // wizard tower shells hit both air and ground
+}
+
+export enum SpellType {
+  LIGHTNING = 'LIGHTNING',
+  RAGE = 'RAGE',
+}
+
+export interface BattleSpellEffect {
+  id: string;
+  type: SpellType;
+  x: number;
+  z: number;
+  startTime: number;
+  duration: number; // ms
+}
+
+export interface PendingLightningStrike {
+  x: number;
+  z: number;
+  damage: number;
+  radius: number;
+  strikeTime: number; // Date.now() when it strikes
+}
+
 export interface BattleState {
   active: boolean;
   startTime: number;
@@ -161,14 +212,17 @@ export interface BattleState {
   buildings: BattleBuilding[];
   traps: BattleTrap[];
   troops: BattleTroop[];
-  // Walls tracked separately (BattleBuilding with type=WALL)
-  deployedTroopTypes: TroopType[]; // track what was deployed (all consumed at end)
+  deployedTroopTypes: TroopType[];
   lootGold: number;
   lootElixir: number;
   stars: number;
   destructionPct: number;
   ended: boolean;
   endReason: 'time' | 'destruction' | 'surrender' | null;
+  pendingShells: PendingShell[];
+  activeSpells: BattleSpellEffect[];
+  pendingLightning: PendingLightningStrike[];
+  spellInventory: Record<string, number>; // spellType → count remaining
 }
 
 // Trap building type

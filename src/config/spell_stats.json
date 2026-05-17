@@ -1,0 +1,18 @@
+{
+  "LIGHTNING": {
+    "damage": 300,
+    "radius": 2,
+    "charges": 3,
+    "chargeDelay": 500,
+    "brewTime": 120,
+    "costElixir": 15000
+  },
+  "RAGE": {
+    "speedMultiplier": 1.5,
+    "damageMultiplier": 2.0,
+    "duration": 8000,
+    "radius": 5,
+    "brewTime": 180,
+    "costElixir": 20000
+  }
+}

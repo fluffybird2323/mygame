@@ -17,12 +17,12 @@
       "position": { "x": 50, "z": 40 }
     },
     {
-      "type": "ARCHER_TOWER",
+      "type": "TESLA_TOWER",
       "level": 2,
       "position": { "x": 36, "z": 47 }
     },
     {
-      "type": "ARCHER_TOWER",
+      "type": "TESLA_TOWER",
       "level": 2,
       "position": { "x": 50, "z": 47 }
     },

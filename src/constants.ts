@@ -41,6 +41,7 @@ export const BUILDING_STATS: Record<BuildingType, {
   width: number;
   height: number;
   color: string;
+  description?: string;
   levels: {
     cost: { type: 'gold' | 'elixir'; amount: number };
     hp: number;
@@ -77,13 +78,33 @@ export const BUILDING_STATS: Record<BuildingType, {
     name: 'Army Camp', width: stats.ARMY_CAMP.levels["1"].width, height: stats.ARMY_CAMP.levels["1"].height, color: '#84cc16',
     levels: getBuildingLevels('ARMY_CAMP')
   },
-  [BuildingType.CANNON]: { 
+  [BuildingType.CANNON]: {
     name: 'Cannon', width: stats.CANNON.levels["1"].width, height: stats.CANNON.levels["1"].height, color: '#4b5563',
     levels: getBuildingLevels('CANNON')
   },
-  [BuildingType.ARCHER_TOWER]: { 
-    name: 'Archer Tower', width: stats.ARCHER_TOWER.levels["1"].width, height: stats.ARCHER_TOWER.levels["1"].height, color: '#9ca3af',
+  [BuildingType.ARCHER_TOWER]: {
+    name: 'Archer Tower', width: stats.ARCHER_TOWER.levels["1"].width, height: stats.ARCHER_TOWER.levels["1"].height, color: '#84cc16',
+    description: 'A stone watchtower with archers firing through narrow slits. At higher levels, builders add a protective roof to keep the archer safer.',
     levels: getBuildingLevels('ARCHER_TOWER')
+  },
+  [BuildingType.TESLA_TOWER]: {
+    name: 'Tesla Tower', width: stats.TESLA_TOWER.levels["1"].width, height: stats.TESLA_TOWER.levels["1"].height, color: '#06b6d4',
+    description: 'An arcane spire that charges mystical energy and unleashes devastating lightning strikes on nearby enemies. Gains chain-lightning at higher levels.',
+    levels: getBuildingLevels('TESLA_TOWER')
+  },
+  [BuildingType.MORTAR]: {
+    name: 'Mortar', width: stats.MORTAR.levels["1"].width, height: stats.MORTAR.levels["1"].height, color: '#7c3aed',
+    levels: getBuildingLevels('MORTAR')
+  },
+  [BuildingType.AIR_DEFENSE]: {
+    name: 'Air Defense', width: stats.AIR_DEFENSE.levels["1"].width, height: stats.AIR_DEFENSE.levels["1"].height, color: '#dc2626',
+    description: 'Fires powerful rockets at flying units. Cannot target ground troops.',
+    levels: getBuildingLevels('AIR_DEFENSE')
+  },
+  [BuildingType.WIZARD_TOWER]: {
+    name: 'Wizard Tower', width: stats.WIZARD_TOWER.levels["1"].width, height: stats.WIZARD_TOWER.levels["1"].height, color: '#8b5cf6',
+    description: 'A mystical tower that unleashes devastating splash fireballs at both ground and air troops.',
+    levels: getBuildingLevels('WIZARD_TOWER')
   },
   [BuildingType.WALL]: { 
     name: 'Wall', width: stats.WALL.levels["1"].width, height: stats.WALL.levels["1"].height, color: '#374151',
@@ -92,6 +113,11 @@ export const BUILDING_STATS: Record<BuildingType, {
   [BuildingType.BUILDER_HUT]: {
     name: 'Builder Hut', width: stats.BUILDER_HUT.levels["1"].width, height: stats.BUILDER_HUT.levels["1"].height, color: '#6ee7b7',
     levels: getBuildingLevels('BUILDER_HUT')
+  },
+  [BuildingType.SPELL_FACTORY]: {
+    name: 'Spell Factory', width: stats.SPELL_FACTORY.levels["1"].width, height: stats.SPELL_FACTORY.levels["1"].height, color: '#a855f7',
+    description: 'Brews powerful spells to use during attacks. Level 1 unlocks Lightning Spell, Level 2 unlocks Rage Spell.',
+    levels: getBuildingLevels('SPELL_FACTORY')
   },
   [BuildingType.BOMB]: {
     name: 'Bomb', width: stats.BOMB.levels["1"].width, height: stats.BOMB.levels["1"].height, color: '#ef4444',

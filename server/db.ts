@@ -7,6 +7,11 @@ const DB_PATH = path.join(__dirname, '..', 'game.db');
 
 const db = new Database(DB_PATH);
 
+// WAL mode: concurrent reads + non-blocking writes
+db.pragma('journal_mode = WAL');
+db.pragma('synchronous = NORMAL');
+db.pragma('busy_timeout = 5000');
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS bases (
     player_id TEXT PRIMARY KEY,

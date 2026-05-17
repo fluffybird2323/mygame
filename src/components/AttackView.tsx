@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Sword, Clock, Star, Coins, Droplet, X, ChevronRight } from 'lucide-react';
-import { TroopType, BattleTroop } from '../types';
+import { Sword, Clock, Star, Coins, Droplet, X, ChevronRight, Zap, Flame } from 'lucide-react';
+import { TroopType, BattleTroop, SpellType, BuildingType } from '../types';
 import { useGameStore } from '../store/useGameStore';
 import { useTrainingStore } from '../store/trainingStore';
-import { createBattleState, tickBattle, endBattle } from '../combat/BattleEngine';
+import { useSpellStore } from '../store/spellStore';
+import { createBattleState, tickBattle, endBattle, castSpell } from '../combat/BattleEngine';
 import { AttackScene3D } from './3d/AttackScene3D';
+import { AttackMap } from './AttackMap';
+import { CampaignLevel } from '../config/campaign_levels';
 import sampleBaseData from '../config/sample_base_th3.json';
 import troopStatsData from '../config/troop_stats.json';
 
@@ -13,6 +16,11 @@ const troopStats = troopStatsData as Record<string, any>;
 const TROOP_EMOJI: Record<string, string> = {
   BARBARIAN: '⚔️', ARCHER: '🏹', GIANT: '🦣',
   WALL_BREAKER: '💣', BALLOON: '🎈', WIZARD: '🔮',
+};
+
+const SPELL_INFO: Record<string, { emoji: string; name: string; color: string }> = {
+  LIGHTNING: { emoji: '⚡', name: 'Lightning', color: 'amber' },
+  RAGE: { emoji: '💜', name: 'Rage', color: 'purple' },
 };
 
 function formatTime(ms: number): string {
@@ -27,11 +35,15 @@ interface AttackViewProps {
 }
 
 export function AttackView({ onClose }: AttackViewProps) {
-  const { addGold, addElixir } = useGameStore();
+  const { addGold, addElixir, updateCampaignProgress } = useGameStore();
   const { army, consumeArmy } = useTrainingStore();
+  const { spells, consumeSpells } = useSpellStore();
+  const initialSpellsRef = useRef<Record<string, number>>({});
 
-  const [phase, setPhase] = useState<'prep' | 'battle' | 'results'>('prep');
+  const [phase, setPhase] = useState<'map' | 'prep' | 'battle' | 'results'>('map');
+  const [selectedLevel, setSelectedLevel] = useState<CampaignLevel | null>(null);
   const [selectedTroop, setSelectedTroop] = useState<TroopType | null>(null);
+  const [selectedSpell, setSelectedSpell] = useState<SpellType | null>(null);
   const [battleState, setBattleState] = useState(() => createBattleState(sampleBaseData));
   const [, forceRender] = useState(0);
   const battleRef = useRef(battleState);
@@ -46,7 +58,7 @@ export function AttackView({ onClose }: AttackViewProps) {
   const totalTroops = armyEntries.reduce((s, [, v]) => s + v.count, 0);
 
   const startBattle = () => {
-    const fresh = createBattleState(sampleBaseData);
+    const fresh = createBattleState(selectedLevel ? selectedLevel.baseData : sampleBaseData);
     setBattleState(fresh);
     battleRef.current = fresh;
     deployedRef.current = [];
@@ -55,6 +67,15 @@ export function AttackView({ onClose }: AttackViewProps) {
     // Select first available troop
     const first = armyEntries[0]?.[0] as TroopType | undefined;
     setSelectedTroop(first ?? null);
+    setSelectedSpell(null);
+
+    // Initialize spell inventory based on player's brewed spells
+    const initSpells: Record<string, number> = {};
+    for (const [type, data] of Object.entries(spells)) {
+      initSpells[type] = data.count;
+    }
+    fresh.spellInventory = initSpells;
+    initialSpellsRef.current = { ...initSpells };
   };
 
   // Game loop
@@ -76,10 +97,23 @@ export function AttackView({ onClose }: AttackViewProps) {
   }, [phase]);
 
   const handleDeploy = useCallback((tx: number, tz: number) => {
-    if (phase !== 'battle' || !selectedTroop) return;
+    if (phase !== 'battle') return;
     const bs = battleRef.current;
     if (bs.ended) return;
 
+    // Spell mode: cast spell instead of deploying troop
+    if (selectedSpell) {
+      const success = castSpell(bs, selectedSpell, tx, tz);
+      if (success) {
+        // Check if more of this spell remain
+        const remaining = bs.spellInventory[selectedSpell] ?? 0;
+        if (remaining <= 0) setSelectedSpell(null);
+        forceRender(n => n + 1);
+      }
+      return;
+    }
+
+    if (!selectedTroop) return;
     const remaining = (army[selectedTroop]?.count ?? 0) - deployedRef.current.filter(t => t === selectedTroop).length;
     if (remaining <= 0) return;
 
@@ -103,7 +137,7 @@ export function AttackView({ onClose }: AttackViewProps) {
     battleRef.current.troops.push(newTroop);
     deployedRef.current.push(selectedTroop);
     forceRender(n => n + 1);
-  }, [phase, selectedTroop, army]);
+  }, [phase, selectedTroop, selectedSpell, army]);
 
   const handleEndBattle = () => {
     const bs = battleRef.current;
@@ -115,10 +149,38 @@ export function AttackView({ onClose }: AttackViewProps) {
     const bs = battleRef.current;
     addGold(bs.lootGold);
     addElixir(bs.lootElixir);
-    // Consume all deployed troops
+    // Consume all deployed troops and cast spells
     consumeArmy(deployedRef.current);
+    
+    const usedSpells: Record<string, number> = {};
+    for (const [type, initialCount] of Object.entries(initialSpellsRef.current)) {
+      const remaining = bs.spellInventory[type as SpellType] ?? 0;
+      if (initialCount > remaining) {
+        usedSpells[type] = initialCount - remaining;
+      }
+    }
+    if (Object.keys(usedSpells).length > 0) {
+      consumeSpells(usedSpells as Record<SpellType, number>);
+    }
+
+    if (selectedLevel) {
+      updateCampaignProgress(selectedLevel.id, bs.stars);
+    }
     onClose();
   };
+
+  // --- MAP SCREEN ---
+  if (phase === 'map') {
+    return (
+      <AttackMap 
+        onClose={onClose}
+        onSelectLevel={(level) => {
+          setSelectedLevel(level);
+          setPhase('prep');
+        }}
+      />
+    );
+  }
 
   // --- PREP SCREEN ---
   if (phase === 'prep') {
@@ -145,9 +207,20 @@ export function AttackView({ onClose }: AttackViewProps) {
                   ))}
                 </div>
               )}
+              {Object.keys(spells).length > 0 && (
+                <div className="flex flex-wrap gap-3 mt-3 pt-3 border-t border-slate-700">
+                  {Object.entries(spells).map(([type, { count }]) => (
+                    <div key={type} className="flex flex-col items-center bg-[#1e1e2e] rounded-xl px-3 py-2 min-w-[60px]">
+                      <div className="text-2xl">{SPELL_INFO[type]?.emoji}</div>
+                      <div className="text-white font-bold text-sm">{count}</div>
+                      <div className="text-slate-500 text-xs">{type.replace('_', ' ')}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="bg-amber-900/20 border border-amber-500/30 rounded-xl p-3 text-amber-200 text-sm">
-              Attacking TH3 sample base — 3 minute time limit
+              Attacking {selectedLevel ? `${selectedLevel.name} (TH${selectedLevel.thLevel})` : 'Sample Base'} — 3 minute time limit
             </div>
             <button
               onClick={startBattle}
@@ -225,7 +298,7 @@ export function AttackView({ onClose }: AttackViewProps) {
   return (
     <div className="absolute inset-0 z-50 flex flex-col overflow-hidden">
       {/* 3D scene fills the background */}
-      <AttackScene3D battleRef={battleRef} onDeploy={handleDeploy} />
+      <AttackScene3D battleRef={battleRef} onDeploy={handleDeploy} isSpellMode={!!selectedSpell} />
 
       {/* Top HUD overlay */}
       <div className="relative z-10 bg-black/60 px-4 py-2 flex items-center justify-between flex-shrink-0 pointer-events-auto">
@@ -249,17 +322,18 @@ export function AttackView({ onClose }: AttackViewProps) {
       {/* Spacer to push bottom bar down */}
       <div className="flex-1 pointer-events-none" />
 
-      {/* Bottom troop bar overlay */}
+      {/* Bottom bar: troop bar + spell bar */}
       <div className="relative z-10 bg-black/70 px-3 py-2 flex gap-2 overflow-x-auto flex-shrink-0 pointer-events-auto">
+        {/* Troop buttons */}
         {Object.values(TroopType).map(type => {
           const count = remainingArmy[type] ?? 0;
           if (count <= 0 && !(army[type]?.count)) return null;
           return (
             <button
               key={type}
-              onClick={() => setSelectedTroop(type)}
+              onClick={() => { setSelectedTroop(type); setSelectedSpell(null); }}
               className={`flex flex-col items-center px-3 py-1.5 rounded-xl border-2 min-w-[56px] transition-all
-                ${selectedTroop === type ? 'border-amber-400 bg-amber-500/20' : 'border-slate-700 bg-slate-800/60'}
+                ${selectedTroop === type && !selectedSpell ? 'border-amber-400 bg-amber-500/20' : 'border-slate-700 bg-slate-800/60'}
                 ${count === 0 ? 'opacity-40' : ''}
               `}
             >
@@ -268,7 +342,43 @@ export function AttackView({ onClose }: AttackViewProps) {
             </button>
           );
         })}
+
+        {/* Divider */}
+        {Object.keys(bs.spellInventory).length > 0 && (
+          <div className="w-px bg-slate-600 mx-1 self-stretch" />
+        )}
+
+        {/* Spell buttons */}
+        {Object.entries(bs.spellInventory).map(([spellType, count]) => {
+          const info = SPELL_INFO[spellType];
+          if (!info) return null;
+          return (
+            <button
+              key={spellType}
+              onClick={() => {
+                if (count > 0) {
+                  setSelectedSpell(spellType as SpellType);
+                  setSelectedTroop(null);
+                }
+              }}
+              className={`flex flex-col items-center px-3 py-1.5 rounded-xl border-2 min-w-[56px] transition-all
+                ${selectedSpell === spellType ? 'border-purple-400 bg-purple-500/20 ring-2 ring-purple-400/50' : 'border-slate-700 bg-slate-800/60'}
+                ${count === 0 ? 'opacity-40' : ''}
+              `}
+            >
+              <div className="text-xl">{info.emoji}</div>
+              <div className={`font-bold text-xs ${count === 0 ? 'text-red-400' : 'text-white'}`}>{count}</div>
+            </button>
+          );
+        })}
       </div>
+
+      {/* Spell mode indicator */}
+      {selectedSpell && (
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 bg-purple-600/90 text-white px-4 py-1.5 rounded-full text-sm font-bold animate-pulse pointer-events-none">
+          🎯 Tap map to cast {SPELL_INFO[selectedSpell]?.name ?? selectedSpell}
+        </div>
+      )}
     </div>
   );
 }

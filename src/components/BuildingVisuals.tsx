@@ -88,9 +88,35 @@ export function BuildingVisual({ type, level, isUpgrading }: BuildingVisualProps
     case BuildingType.CANNON:
       return (
         <div className="relative w-full h-full flex items-center justify-center">
-          <div className="absolute bottom-0 w-2/3 h-1/3 bg-slate-700 rounded-full border-b-4 border-slate-800 shadow-lg" />
-          <div className="absolute top-1/4 w-1/2 h-1/2 bg-slate-800 rounded-sm rotate-45" />
-          <div className="absolute top-1/4 left-1/2 w-1/4 h-1/2 bg-slate-900 -translate-x-1/2 -translate-y-1/2 rounded-t-sm" />
+          {/* Stone Base Platform */}
+          <div className="absolute bottom-1 w-3/4 h-1/3 bg-[#9ca3af] rounded-full border-b-4 border-[#6b7280] shadow-lg" />
+          {/* Wooden Carriage Mount */}
+          <div className="absolute bottom-3 w-1/2 h-1/3 bg-[#78350f] rounded-t-md shadow-inner" />
+          {/* Steel Cannon Barrel pointing up-right */}
+          <div className="absolute top-1/4 left-1/4 w-3/4 h-1/3 bg-[#d1d5db] rounded-r-lg rounded-l-sm border-2 border-[#9ca3af] -rotate-[25deg] shadow-lg flex items-center justify-end overflow-hidden">
+             {/* Iron Band */}
+             <div className="absolute left-1/3 w-1.5 h-full bg-[#6b7280]" />
+             {/* Muzzle Hole */}
+             <div className="w-2 h-3/4 bg-[#111827] rounded-l-full mr-0.5" />
+          </div>
+          <div className="absolute bottom-1 right-2 text-white/50 text-[10px] font-bold">Lvl {level}</div>
+        </div>
+      );
+    case BuildingType.MORTAR:
+      return (
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Heavy Stone Base */}
+          <div className="absolute bottom-1 w-4/5 h-1/3 bg-[#374151] rounded-lg border-b-4 border-[#1e293b] shadow-lg" />
+          {/* Thick Mortar Tube pointing up */}
+          <div className="absolute bottom-2 w-3/5 h-[55%] bg-[#475569] rounded-t-xl rounded-b-md border-2 border-[#1e293b] flex flex-col items-center shadow-xl">
+            {/* Hollow Opening */}
+            <div className="w-4/5 h-1/4 bg-[#050505] rounded-[100%] mt-1 shadow-inner" />
+            {/* Glowing Accent Band */}
+            <div className="w-full h-1 bg-cyan-400 mt-1.5 opacity-80" />
+          </div>
+          {/* Stacked Mortar Shells */}
+          <div className="absolute bottom-2 left-1 w-3 h-3 bg-slate-900 rounded-full shadow-md" />
+          <div className="absolute bottom-2 right-1 w-3 h-3 bg-slate-900 rounded-full shadow-md" />
           <div className="absolute bottom-1 right-2 text-white/50 text-[10px] font-bold">Lvl {level}</div>
         </div>
       );
@@ -147,10 +173,34 @@ export function BuildingVisual({ type, level, isUpgrading }: BuildingVisualProps
     case BuildingType.ARCHER_TOWER:
       return (
         <div className="relative w-full h-full flex items-center justify-center">
-          {/* Tall Stone Tower */}
-          <div className="absolute bottom-0 w-1/2 h-5/6 bg-slate-500 rounded-sm border-x-4 border-slate-600 shadow-lg" />
-          <div className="absolute top-0 w-2/3 h-1/4 bg-slate-400 border-2 border-slate-500 rounded-sm" />
-          <div className="absolute top-1 w-1/3 h-1/3 bg-green-800 rounded-full" />
+          {/* Stone tower shaft */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2/5 h-4/5 bg-stone-500 rounded-sm border-x-2 border-stone-600 shadow-lg" />
+          {/* Battlements top */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/5 h-1/5 bg-stone-400 border-2 border-stone-500 flex justify-around items-end px-0.5">
+            <div className="w-1/4 h-3/4 bg-stone-500 rounded-t-sm" />
+            <div className="w-1/4 h-3/4 bg-stone-500 rounded-t-sm" />
+            <div className="w-1/4 h-3/4 bg-stone-500 rounded-t-sm" />
+          </div>
+          {/* Archer figure */}
+          <div className="absolute" style={{ bottom: '52%', left: '50%', transform: 'translateX(-50%)' }}>
+            <div className="w-2 h-2 bg-amber-700 rounded-full mx-auto" />
+            <div className="w-3 h-3 bg-green-800 mx-auto" />
+          </div>
+          {/* Arrow */}
+          <div className="absolute" style={{ bottom: '55%', right: '18%', width: '30%', height: '2px', background: '#92400e', transform: 'rotate(-30deg)' }} />
+          <div className="absolute bottom-1 right-2 text-white/50 text-[10px] font-bold">Lvl {level}</div>
+        </div>
+      );
+    case BuildingType.TESLA_TOWER:
+      return (
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Tall pagoda tower */}
+          <div className="absolute bottom-0 w-1/2 h-4/5 bg-slate-700 rounded-sm border-x-2 border-slate-800 shadow-lg" />
+          {/* Tier rings */}
+          <div className="absolute w-3/4 h-1 bg-cyan-500/60 rounded-full" style={{ bottom: '50%' }} />
+          <div className="absolute w-2/3 h-1 bg-cyan-400/60 rounded-full" style={{ bottom: '65%' }} />
+          {/* Apex eye glow */}
+          <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1/3 h-1/3 bg-cyan-400 rounded-full shadow-[0_0_6px_2px_rgba(34,211,238,0.8)]" />
           <div className="absolute bottom-1 right-2 text-white/50 text-[10px] font-bold">Lvl {level}</div>
         </div>
       );

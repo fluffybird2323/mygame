@@ -9,6 +9,7 @@ export interface PersistedState {
   trainedTroops: { type: string; count: number }[];
   buildings: any[];
   builders: any[];
+  campaignProgress: Record<string, number>;
 }
 
 export async function loadBase(playerId: string): Promise<PersistedState | null> {
